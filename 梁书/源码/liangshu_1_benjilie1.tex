@@ -50,6 +50,7 @@
 \begin{document}
 % 阙文方框 □ / 小节圈 ○◎ / 志书小节横线 ─ 归 CJK 字类，否则落西文字体缺字
 \xeCJKDeclareCharClass{CJK}{"25A1}
+\xeCJKDeclareCharClass{CJK}{"25A0}
 \xeCJKDeclareCharClass{CJK}{"25CB}
 \xeCJKDeclareCharClass{CJK}{"25CE}
 \xeCJKDeclareCharClass{CJK}{"2500}
@@ -57,7 +58,7 @@
 \ExplSyntaxOn
 % 卷标题：书口卷名 → chapter 框；正文卷名 → 卷首一列；同时写页码锚点
 \NewDocumentCommand { \juanj } { mmm } {
-	\clearpage
+	\znpage
 	\tl_set:Nn \l__zhvt_chapter_title_tl { #1 }
 	\skip_horizontal:n { \l__zhvt_font_size_dim * 4 }
 	#2 \label { jp:#3 }
@@ -78,7 +79,10 @@
 	\setdynamiccontents * { chapter }
 	{ \color{sealbrown} \vbox { \vskip 8.2pt \hbox to \l__zhvt_shukou_chapter_title_height_dim
 		{ \hfil \fontsize{18pt}{18pt}\selectfont \l__zhvt_title_str \quad \l__zhvt_chapter_title_tl \hfil } } }
-	\setdynamiccontents * { page~number } { \color{sealbrown} \quad \zhnum { page } }
+	% 正文页码：缩至 16pt 并照章题 vbox 锁列位，避免多字页码超长／横向偏移
+	\setdynamiccontents * { page~number }
+	{ \color{sealbrown} \vbox { \vskip 9.2pt \hbox to \l__zhvt_shukou_chapter_title_height_dim
+		{ \hfil \fontsize{16pt}{16pt}\selectfont \zhnum { page } \hfil } } }
 }
 \__zhvt_set_shukou_content:
 \ExplSyntaxOff
@@ -98,7 +102,7 @@
 \ExplSyntaxOff
 \par \hspace{3.5em}梁書本紀列傳一目錄
 \par \hspace{3.5em}卷一　　武帝上　\hspace{1em}　　　　一
-\par \hspace{3.5em}卷二　　武帝中　\hspace{1em}　　三十四
+\par \hspace{3.5em}卷二　　武帝中　\hspace{1em}　　三十三
 \par \hspace{3.5em}卷三　　武帝下　\hspace{1em}　　五十八
 \par \hspace{3.5em}卷四　　简文帝　\hspace{1em}　　八十九
 \par \hspace{3.5em}卷五　　元帝　　\hspace{1em}　　九十六
